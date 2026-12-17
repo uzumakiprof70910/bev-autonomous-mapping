@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+module01_sensor_interface/logs/*
+!module01_sensor_interface/logs/.gitkeep
+output/

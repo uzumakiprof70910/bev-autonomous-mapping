@@ -1,0 +1,6 @@
+# Vehicle description. Values marked TBD are not decided yet - do not guess them.
+name: BEV autonomous prototype
+wheels: [front_left, front_right, rear_left, rear_right]
+encoder_counts_per_rev: TBD
+wheel_diameter_m: TBD
+laptop: TBD

@@ -1,0 +1,33 @@
+# Sensor and protocol configuration (Module 01).
+# The ultrasonic split below (8 on STM32, 4 on Arduino) is a PLANNING ASSUMPTION,
+# not a finalized wiring design. Change it here once the wiring is decided.
+protocol_version: 1
+require_crc: false          # set true once firmware appends the CRC (see README)
+stale_after_s: 0.5          # data older than this is reported as stale
+max_line_bytes: 4096
+
+controllers:
+  STM32:
+    provides: [encoders, imu, ultrasonic_cm]
+    ultrasonic: [sensor_01, sensor_02, sensor_03, sensor_04, sensor_05, sensor_06, sensor_07, sensor_08]
+  ARDUINO:
+    provides: [ultrasonic_cm]
+    ultrasonic: [sensor_09, sensor_10, sensor_11, sensor_12]
+
+encoders: [front_left, front_right, rear_left, rear_right]
+imu_fields: [accel_x, accel_y, accel_z, gyro_x, gyro_y, gyro_z]   # accel m/s^2, gyro rad/s
+
+ultrasonic:
+  min_cm: 2
+  max_cm: 400            # adjust to the real sensor datasheet
+
+imu_limits:              # sanity limits only; adjust to the real IMU range setting
+  accel_abs_max: 160.0
+  gyro_abs_max: 35.0
+
+cameras:
+  count: 4
+  width: 320
+  height: 240
+  fps: 15
+  # recorded_videos: [clip0.mp4, clip1.mp4, clip2.mp4, clip3.mp4]   # optional, instead of generated frames
